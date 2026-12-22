@@ -133,10 +133,11 @@ figcaption b { color: var(--fg); }
     </div>
     <div class="cards">
       <a class="card" href="#reading"><strong>How I read this</strong><span>2 entries · answered</span></a>
-      <a class="card" href="#design"><strong>Design, round 1</strong><span>1 entry · 2 questions open for you</span></a>
+      <a class="card" href="#design"><strong>Design, round 1</strong><span>2 entries · ST-Q12 waits for the PI</span></a>
     </div>
     <ol class="timeline">
       <!-- One row per entry, newest first: <li><time>YYYY-MM-DD</time><span><a href="#page">Title</a> <em>· Page · kind</em></span></li> -->
+      <li><time>2026-12-22</time><span><a href="#design">The look waits for the PI; the map, the database and a collaborator are settled</a> <em>· Design, round 1 · agreed</em></span></li>
       <li><time>2026-12-22</time><span><a href="#design">Three design directions to pick from</a> <em>· Design, round 1 · mockups</em></span></li>
       <li><time>2026-12-22</time><span><a href="#reading">Your eleven answers, and what each changes</a> <em>· How I read this · agreed</em></span></li>
       <li><time>2026-12-22</time><span><a href="#reading">How I read Builder, and how I will build Sound Around Town</a> <em>· How I read this · reading</em></span></li>
@@ -256,6 +257,21 @@ figcaption b { color: var(--fg); }
       <h2>Design, round 1</h2>
       <p>The look, drawn before it is built. Each round gets its own page.</p>
     </div>
+    <article class="entry" id="2026-12-22-agreed-map" data-kind="agreed">
+      <div class="stamp"><time datetime="2026-12-22">2026-12-22</time><span>agreed</span></div>
+      <div class="entry-body">
+        <h3>The look waits for the PI; the map, the database and a collaborator are settled</h3>
+        <div class="tbl"><table>
+          <tr><th>Row</th><th>What you said</th><th>What it changes</th></tr>
+          <tr><td>ST-Q12, T5</td><td>Not answered: "lets keep it simple and i will show the PI the different design for them to choose"</td><td>The app is built with plain styling. ST-Q12 stays open for the PI; no direction is the default in the meantime.</td></tr>
+          <tr><td>ST-Q13</td><td>A: "i am fine with the map service that is freee now. we can test it"</td><td>OpenStreetMap's tiles for the pin screen, loaded only when a fix is worse than 50 m. R1.8 closed.</td></tr>
+          <tr><td>R1.9</td><td>The Supabase project exists; you gave its address and publishable key</td><td>They go into <code>data/backend.json</code> when sending is built. Still yours: run the table script I will generate from the record's columns (R1.9 stays open for that).</td></tr>
+          <tr><td>T6, R1.10</td><td>"if 30 second is appriopate for that, we can proceed but we can ask the PI"</td><td>The length is a number in <code>data/session.json</code>, so the PI can change it without code. My view is in R1.10.</td></tr>
+        </table></div>
+        <p>EliReed2 was invited to the private repository with write access. Built since the last entry, with no visible change: the countdown, the location rules and the reading of decimals (70 tests). Not done: no screen uses them yet; the page is still the template's.</p>
+      </div>
+    </article>
+
     <article class="entry" id="2026-12-22-mockups-directions" data-kind="mockups">
       <div class="stamp"><time datetime="2026-12-22">2026-12-22</time><span class="you">for you</span></div>
       <div class="entry-body">

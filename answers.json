@@ -11,6 +11,10 @@
     "choice": "A",
     "note": "you mock it up, and we will pick and mix. if there is another design we like else where, then we screenshot or redirect you to the website with that design"
   },
+  "ST-Q13": {
+    "choice": "A",
+    "note": "i am fine with the map service that is freee now. we can test it."
+  },
   "ST-Q2": {
     "choice": "A",
     "note": ""
