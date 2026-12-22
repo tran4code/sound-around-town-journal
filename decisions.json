@@ -214,6 +214,54 @@
      "text": "You send sites you like first."
     }
    ]
+  },
+  {
+   "id": "ST-Q12",
+   "page": "design",
+   "question": "Which direction do we take forward?",
+   "context": "Pick one, or mix in the note: \"A's cards with C's listening screen\". Screenshots or links to other designs are welcome.",
+   "blocks": "the app's stylesheet and pictures; the rules and the record do not wait",
+   "options": [
+    {
+     "key": "A",
+     "text": "A, Field notebook: it sits between a science tool and an explorer's kit, which fits all ages with middle schoolers in mind.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "B, Meadow: the most playful; may feel young to adults and older middle schoolers."
+    },
+    {
+     "key": "C",
+     "text": "C, Dusk: the calmest; dark screens are harder to read in sunlight."
+    },
+    {
+     "key": "D",
+     "text": "A mix or something else; see my note."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q13",
+   "page": "design",
+   "question": "Which map shows when the phone's fix is worse than 50 m?",
+   "context": "You asked for a map to drop a pin (T3). Map pictures come from an outside service, so this is a second outside address beside the database. It would load only when a fix is poor.",
+   "blocks": "the pin screen; the fix, its accuracy and a typed place are built without it",
+   "options": [
+    {
+     "key": "A",
+     "text": "OpenStreetMap's own map tiles, with their credit line. Free, no account; their terms allow light use like this, not heavy traffic.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "A map provider with a free tier and a key (MapTiler or Stadia). One of you creates the account."
+    },
+    {
+     "key": "C",
+     "text": "No map for now; a typed place only."
+    }
+   ]
   }
  ]
 }

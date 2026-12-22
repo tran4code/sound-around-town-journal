@@ -120,6 +120,7 @@ figcaption b { color: var(--fg); }
       <a href="#home">All entries</a>
       <a href="#reading">How I read this</a>
       <a href="#now">Live now</a>
+      <a href="#design">Design, round 1</a>
       <!-- One link per page added later: one page per major update, level or feature. -->
     </nav>
   </header>
@@ -131,10 +132,13 @@ figcaption b { color: var(--fg); }
       <p>A web app for the Sound Around Town public science project: a participant outdoors with a phone shares a location, listens for 5 minutes while the phone measures dBA and dBC, and reports what they heard. For all ages, and for outreach events with 30 to 50 middle schoolers. It replaces the Qualtrics survey.</p>
     </div>
     <div class="cards">
-      <a class="card" href="#reading"><strong>How I read this</strong><span>1 entry · 11 questions open for you</span></a>
+      <a class="card" href="#reading"><strong>How I read this</strong><span>2 entries · answered</span></a>
+      <a class="card" href="#design"><strong>Design, round 1</strong><span>1 entry · 2 questions open for you</span></a>
     </div>
     <ol class="timeline">
       <!-- One row per entry, newest first: <li><time>YYYY-MM-DD</time><span><a href="#page">Title</a> <em>· Page · kind</em></span></li> -->
+      <li><time>2026-12-22</time><span><a href="#design">Three design directions to pick from</a> <em>· Design, round 1 · mockups</em></span></li>
+      <li><time>2026-12-22</time><span><a href="#reading">Your eleven answers, and what each changes</a> <em>· How I read this · agreed</em></span></li>
       <li><time>2026-12-22</time><span><a href="#reading">How I read Builder, and how I will build Sound Around Town</a> <em>· How I read this · reading</em></span></li>
     </ol>
   </section>
@@ -147,6 +151,29 @@ figcaption b { color: var(--fg); }
 
     <!-- The opening entry. Fill every part, then remove data-blank;
          scripts/journal_check.py fails while it is still here. -->
+    <article class="entry" id="2026-12-22-agreed" data-kind="agreed">
+      <div class="stamp"><time datetime="2026-12-22">2026-12-22</time><span>agreed</span></div>
+      <div class="entry-body">
+        <h3>Your eleven answers, and what each changes</h3>
+        <p>Nine answers took the default and two did not (ST-Q4, ST-Q8). Three came with notes that change the plan. Rules ST-1 to ST-10 are now in <code>CLAUDE.md</code> and <code>AGENTS.md</code>; none is a test yet, because no code is written.</p>
+        <div class="tbl"><table>
+          <tr><th>Question</th><th>Your answer</th><th>What it changes</th></tr>
+          <tr><td>ST-Q1</td><td>A, Supabase</td><td>Recorded in <code>BUILDER-SPEC.md</code> as the one declared outside address. You create the project; I cannot (R1.9).</td></tr>
+          <tr><td>ST-Q2</td><td>A, decimals in one part of the core</td><td>D2 changed for <code>crates/core/src/level/</code> only, with a fence test to write.</td></tr>
+          <tr><td>ST-Q3</td><td>A, raw readings and labelled estimates</td><td>The record has both; the offset table starts empty.</td></tr>
+          <tr><td>ST-Q4</td><td>B, a separate 30-second measurement; the goal is the gap between dBA and dBC</td><td>T1. A sound check screen before listening; the 5 minutes are for listening only. Rule ST-10.</td></tr>
+          <tr><td>ST-Q5</td><td>A, and a map to drop a pin when the fix is worse than 50 m</td><td>T3. The fix is always kept; the pin is kept beside it. The map needs your answer to ST-Q13 (R1.8).</td></tr>
+          <tr><td>ST-Q6</td><td>A, the mobile kit</td><td>Kits table: <code>mobile</code> moves from <i>ask</i> to <i>use</i>. Copied when the page is built.</td></tr>
+          <tr><td>ST-Q7</td><td>A, keep unsent sessions; look at storage again later</td><td>Kits table: <code>saves</code> moves from <i>ask</i> to <i>use</i>. T4 stays open for the later look.</td></tr>
+          <tr><td>ST-Q8</td><td>B, GitHub Pages, public at launch</td><td>T2. Rule ST-9: no secret, no person's name and never this journal in the repository.</td></tr>
+          <tr><td>ST-Q9</td><td>A, I draft the list and scales</td><td>A draft in <code>data/sounds.json</code> for the PI to edit.</td></tr>
+          <tr><td>ST-Q10</td><td>A, no name; session ID, optional event code and age band</td><td>Three fields in the record.</td></tr>
+          <tr><td>ST-Q11</td><td>A, I mock up; you pick and mix, or send screenshots and links</td><td>The Design page, with ST-Q12.</td></tr>
+        </table></div>
+        <p>The baseline check now passes on the untouched template: 40 tests (R1.1 closed after you accepted the Xcode licence). Not done: no app code; the Supabase project does not exist.</p>
+      </div>
+    </article>
+
     <article class="entry" id="opening" data-kind="reading">
       <div class="stamp"><time datetime="2026-12-22">2026-12-22</time><span class="you">for review</span></div>
       <div class="entry-body">
@@ -179,8 +206,8 @@ figcaption b { color: var(--fg); }
         <div class="tbl"><table data-kits>
           <tr><th>Kit</th><th>Band</th><th>Why, in your words</th><th>Cost, and what it changes</th><th>Permission</th></tr>
           <tr data-kit="flowscene" data-band="use" data-permit="tier 0"><td>flowscene/</td><td>will use</td><td>matched "request"; I use it for this journal's animations of a session's path, not in the app</td><td>light; the journal already ships it</td><td>none needed</td></tr>
-          <tr data-kit="mobile" data-band="ask" data-permit="ST-Q6"><td>mobile/</td><td>with your permission</td><td>"the phone's microphone"; participants are on phones</td><td>no page bytes; changes D4 (manifest) and D7 (a tablet pass)</td><td>ST-Q6</td></tr>
-          <tr data-kit="saves" data-band="ask" data-permit="ST-Q7"><td>saves/</td><td>with your permission</td><td>added by me: a session finished outdoors with no signal should not be lost</td><td>changes D17 (one store file)</td><td>ST-Q7</td></tr>
+          <tr data-kit="mobile" data-band="ask" data-permit="ST-Q6"><td>mobile/</td><td>with your permission (given 2026-12-22; copied when the page is built)</td><td>"the phone's microphone"; participants are on phones</td><td>no page bytes; changes D4 (manifest) and D7 (a tablet pass)</td><td>ST-Q6</td></tr>
+          <tr data-kit="saves" data-band="ask" data-permit="ST-Q7"><td>saves/</td><td>with your permission (given 2026-12-22; copied when sending is built)</td><td>added by me: a session finished outdoors with no signal should not be lost</td><td>changes D17 (one store file)</td><td>ST-Q7</td></tr>
           <tr data-kit="privacy" data-band="out"><td>privacy/</td><td>left out</td><td>matched "private", which was about the repository; the kit promises data stays on the device, and you want it in a database</td><td>would tighten D4 and D7</td><td></td></tr>
           <tr data-kit="controllers" data-band="out"><td>controllers/</td><td>left out</td><td>matched "rumble", which was traffic rumble</td><td>light</td><td></td></tr>
           <tr data-kit="realtime" data-band="out"><td>realtime/</td><td>left out</td><td>matched "feel"; this is a timer and a form, with no game tick</td><td>light</td><td></td></tr>
@@ -220,6 +247,31 @@ figcaption b { color: var(--fg); }
 <div class="decide" id="dec-ST-Q9"><p class="dq"><span class="qid">ST-Q9</span> Where do the sound list and the three rating scales come from?</p><p class="dx">Your message said the categories would follow, and the site lists only examples. These become column names, so they should be settled before data is collected. <span class="blocks">blocks: the report screens and the record&#x27;s columns</span></p><button class="opt" type="button" data-q="ST-Q9" data-a="A" data-default aria-pressed="false"><b>A</b><span>I draft a list from the site&#x27;s examples and 5-point scales for loudness, pleasantness and how often, in one file for the PI to edit. <em class="dflt">default</em></span></button><button class="opt" type="button" data-q="ST-Q9" data-a="B" aria-pressed="false"><b>B</b><span>You send the list and the scales from the Qualtrics survey, and I copy them exactly.</span></button><details class="note"><summary>Add a note</summary><textarea id="note-ST-Q9" data-note="ST-Q9" rows="2" placeholder="Anything else on this one"></textarea></details><p class="saved" data-saved="ST-Q9"></p></div>
 <div class="decide" id="dec-ST-Q10"><p class="dq"><span class="qid">ST-Q10</span> What identifies a participant or an event?</p><p class="dx">The record needs something to group an outreach event&#x27;s sessions and to count a person&#x27;s second session. <span class="blocks">blocks: the first screen and the record&#x27;s columns</span></p><button class="opt" type="button" data-q="ST-Q10" data-a="A" data-default aria-pressed="false"><b>A</b><span>No name. A random session ID, an optional event code the leader gives out, and an optional age band. <em class="dflt">default</em></span></button><button class="opt" type="button" data-q="ST-Q10" data-a="B" aria-pressed="false"><b>B</b><span>Only a random session ID.</span></button><button class="opt" type="button" data-q="ST-Q10" data-a="C" aria-pressed="false"><b>C</b><span>The PI will say what IRB allows.</span></button><details class="note"><summary>Add a note</summary><textarea id="note-ST-Q10" data-note="ST-Q10" rows="2" placeholder="Anything else on this one"></textarea></details><p class="saved" data-saved="ST-Q10"></p></div>
 <div class="decide" id="dec-ST-Q11"><p class="dq"><span class="qid">ST-Q11</span> How do we start on the look?</p><p class="dx">You asked to iterate on the design and to find sites for inspiration. <span class="blocks">blocks: the page&#x27;s styling; the rules and the record do not wait on it</span></p><button class="opt" type="button" data-q="ST-Q11" data-a="A" data-default aria-pressed="false"><b>A</b><span>I draw three directions as phone-size mockups in this journal, each with the sites it draws on, and you pick and mix. <em class="dflt">default</em></span></button><button class="opt" type="button" data-q="ST-Q11" data-a="B" aria-pressed="false"><b>B</b><span>You send sites you like first.</span></button><details class="note"><summary>Add a note</summary><textarea id="note-ST-Q11" data-note="ST-Q11" rows="2" placeholder="Anything else on this one"></textarea></details><p class="saved" data-saved="ST-Q11"></p></div>
+<!--/DECIDE--></div>
+      </div>
+    </article>
+  </section>
+  <section class="page" id="design" data-page hidden>
+    <div class="page-head">
+      <h2>Design, round 1</h2>
+      <p>The look, drawn before it is built. Each round gets its own page.</p>
+    </div>
+    <article class="entry" id="2026-12-22-mockups-directions" data-kind="mockups">
+      <div class="stamp"><time datetime="2026-12-22">2026-12-22</time><span class="you">for you</span></div>
+      <div class="entry-body">
+        <h3>Three design directions to pick from</h3>
+        <p>The same five screens drawn three ways: welcome, the 30-second sound check, the 5-minute listening screen, what you heard with its three ratings, and the soundscape picture. Open <a href="mockups/round1.html">mockups/round1.html</a> to see them full size. These are drawn by hand, not from the running app; the numbers and the six sounds are placeholders, and the location screen is not drawn yet.</p>
+        <div class="grid">
+          <figure><button aria-label="Open full-window"><img src="img/design1/dir-a.png" alt="Direction A, Field notebook: cream paper, ink drawings, taped cards"></button><figcaption><b>A, Field notebook.</b> Draws on <a href="https://merlin.allaboutbirds.org/">Merlin Bird ID</a>, <a href="https://www.nps.gov/kids/become-a-junior-ranger.htm">NPS Junior Ranger</a> and <a href="https://www.inaturalist.org/pages/seek_app">Seek</a>.</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/dir-b.png" alt="Direction B, Meadow: bright sky, green hills, an owl, chunky buttons"></button><figcaption><b>B, Meadow.</b> Draws on <a href="https://learn.khanacademy.org/khan-academy-kids/">Khan Academy Kids</a>, <a href="https://pbskids.org/">PBS Kids</a> and <a href="https://www.duolingo.com/">Duolingo</a>.</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/dir-c.png" alt="Direction C, Dusk: dark teal evening, moon, rings of sound"></button><figcaption><b>C, Dusk.</b> Draws on <a href="https://earth.fm/">earth.fm</a>, <a href="https://radio.garden/">Radio Garden</a> and <a href="https://www.calm.com/">Calm</a>.</figcaption></figure>
+        </div>
+        <p>What looks weak: every screen has empty space above the button that real content will fill; the pictures of sounds are simple line marks, not finished illustrations; the tab names ("Living things", "Wind and water", "People") are mine, with the science words beneath, and are the PI's to approve; C's dark screens will be hard to read in sunlight. The typefaces are ones already on a Mac; the app will ship its own.</p>
+        <div class="decide-bar"><button type="button" class="act" data-defaults>Go with the defaults for the rest</button><button type="button" class="act" data-copy>Copy answers</button><span class="where" data-where></span></div>
+        <textarea class="copyout" data-copyout rows="2" readonly hidden aria-label="Your answers as text"></textarea>
+        <div class="decisions"><!--DECIDE page=design-->
+<div class="decide" id="dec-ST-Q12"><p class="dq"><span class="qid">ST-Q12</span> Which direction do we take forward?</p><p class="dx">Pick one, or mix in the note: &quot;A&#x27;s cards with C&#x27;s listening screen&quot;. Screenshots or links to other designs are welcome. <span class="blocks">blocks: the app&#x27;s stylesheet and pictures; the rules and the record do not wait</span></p><button class="opt" type="button" data-q="ST-Q12" data-a="A" data-default aria-pressed="false"><b>A</b><span>A, Field notebook: it sits between a science tool and an explorer&#x27;s kit, which fits all ages with middle schoolers in mind. <em class="dflt">default</em></span></button><button class="opt" type="button" data-q="ST-Q12" data-a="B" aria-pressed="false"><b>B</b><span>B, Meadow: the most playful; may feel young to adults and older middle schoolers.</span></button><button class="opt" type="button" data-q="ST-Q12" data-a="C" aria-pressed="false"><b>C</b><span>C, Dusk: the calmest; dark screens are harder to read in sunlight.</span></button><button class="opt" type="button" data-q="ST-Q12" data-a="D" aria-pressed="false"><b>D</b><span>A mix or something else; see my note.</span></button><details class="note"><summary>Add a note</summary><textarea id="note-ST-Q12" data-note="ST-Q12" rows="2" placeholder="Anything else on this one"></textarea></details><p class="saved" data-saved="ST-Q12"></p></div>
+<div class="decide" id="dec-ST-Q13"><p class="dq"><span class="qid">ST-Q13</span> Which map shows when the phone&#x27;s fix is worse than 50 m?</p><p class="dx">You asked for a map to drop a pin (T3). Map pictures come from an outside service, so this is a second outside address beside the database. It would load only when a fix is poor. <span class="blocks">blocks: the pin screen; the fix, its accuracy and a typed place are built without it</span></p><button class="opt" type="button" data-q="ST-Q13" data-a="A" data-default aria-pressed="false"><b>A</b><span>OpenStreetMap&#x27;s own map tiles, with their credit line. Free, no account; their terms allow light use like this, not heavy traffic. <em class="dflt">default</em></span></button><button class="opt" type="button" data-q="ST-Q13" data-a="B" aria-pressed="false"><b>B</b><span>A map provider with a free tier and a key (MapTiler or Stadia). One of you creates the account.</span></button><button class="opt" type="button" data-q="ST-Q13" data-a="C" aria-pressed="false"><b>C</b><span>No map for now; a typed place only.</span></button><details class="note"><summary>Add a note</summary><textarea id="note-ST-Q13" data-note="ST-Q13" rows="2" placeholder="Anything else on this one"></textarea></details><p class="saved" data-saved="ST-Q13"></p></div>
 <!--/DECIDE--></div>
       </div>
     </article>

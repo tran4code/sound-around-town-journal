@@ -1,0 +1,46 @@
+{
+  "ST-Q1": {
+    "choice": "A",
+    "note": ""
+  },
+  "ST-Q10": {
+    "choice": "A",
+    "note": ""
+  },
+  "ST-Q11": {
+    "choice": "A",
+    "note": "you mock it up, and we will pick and mix. if there is another design we like else where, then we screenshot or redirect you to the website with that design"
+  },
+  "ST-Q2": {
+    "choice": "A",
+    "note": ""
+  },
+  "ST-Q3": {
+    "choice": "A",
+    "note": ""
+  },
+  "ST-Q4": {
+    "choice": "B",
+    "note": "I think the goal of the recording is to just figure out the low-frequency noise, which the PI says the calculation is based on The gap between dBA and dBC"
+  },
+  "ST-Q5": {
+    "choice": "A",
+    "note": "Can we record it first and if it is worse than 50 meters, than ask the participant to show in a map and drop a pin."
+  },
+  "ST-Q6": {
+    "choice": "A",
+    "note": ""
+  },
+  "ST-Q7": {
+    "choice": "A",
+    "note": "can we explore this in the future again about how this is saved in the browser storage?"
+  },
+  "ST-Q8": {
+    "choice": "B",
+    "note": ""
+  },
+  "ST-Q9": {
+    "choice": "A",
+    "note": ""
+  }
+}
