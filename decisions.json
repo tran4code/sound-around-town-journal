@@ -1,4 +1,219 @@
 {
-  "prefix": "XX",
-  "questions": []
+ "prefix": "ST",
+ "questions": [
+  {
+   "id": "ST-Q1",
+   "page": "reading",
+   "question": "Which database keeps the submissions?",
+   "context": "30 to 50 phones at once is a small load for any hosted database. What differs is how the PI gets a clean table out and who owns the account. I cannot create the account; one of you does, then gives me its address and public key.",
+   "blocks": "sending records; until answered, a finished session is kept on the phone and can be downloaded as a CSV file",
+   "options": [
+    {
+     "key": "A",
+     "text": "Supabase (hosted Postgres): one row per session with a Yes/No column per sound, a table view in the browser, CSV export, free at this size. Phones can add rows and cannot read any.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "Firebase (Google): also free at this size, but it stores documents, so the clean table needs an export step."
+    },
+    {
+     "key": "C",
+     "text": "A database NC State hosts or already approves for research data. Slower to start; may be what IRB wants."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q2",
+   "page": "reading",
+   "question": "May the sound-level maths use decimal numbers inside one fenced part of the core?",
+   "context": "Builder bans decimal (floating point) numbers in the core so two players' games stay identical. This app has no second player, and A- and C-weighting filters and logarithms are far easier to get right, and to check against the standard's tables, with them. The ban would stay everywhere else, held by a test.",
+   "blocks": "the dBA and dBC code",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes: change default D2 for crates/core/src/level/ only, with a test that keeps decimals out of every other core file.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "No: write the filters and logarithm in whole-number maths. Slower to build and harder to verify; results the same to about 0.1 dB."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q3",
+   "page": "reading",
+   "question": "What should the app claim about the decibel numbers?",
+   "context": "A browser gets the microphone signal with no calibration: the same sound gives different raw numbers on different phones, and phones cut some low frequencies, which shrinks the dBC minus dBA gap. The gap is less affected by a phone's overall sensitivity than either number alone. This is the PI's call.",
+   "blocks": "the wording on the result screen and the columns in the record",
+   "options": [
+    {
+     "key": "A",
+     "text": "Store the raw readings and an estimated dBA and dBC using an offset per phone type, labelled as estimates. The offset table starts empty and the team fills it by comparing phones with a sound level meter.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "Store and show only the raw readings and the gap, with no claim to true decibels."
+    },
+    {
+     "key": "C",
+     "text": "At events, each phone does a short calibration beside a reference meter before the session, and its offset is saved with the record."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q4",
+   "page": "reading",
+   "question": "When does the phone measure the sound level?",
+   "context": "Measuring for the whole listening session gives a 5-minute average and its loudest and quietest seconds. The phone must stay awake and the page open for those 5 minutes.",
+   "blocks": "the listening screen",
+   "options": [
+    {
+     "key": "A",
+     "text": "During the whole 5-minute listening session. No audio is recorded or kept, only the level once a second.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "A separate 30-second measurement before the session starts."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q5",
+   "page": "reading",
+   "question": "What happens when the phone cannot give a good location?",
+   "context": "The phone reports how accurate its fix is. Indoors or with location turned off there may be none.",
+   "blocks": "the location screen",
+   "options": [
+    {
+     "key": "A",
+     "text": "Record the fix with its accuracy; if there is none or it is worse than 50 m, ask the participant to try again or type where they are. Nothing leaves the app.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "Also show a map to drop a pin. Needs a map service, which is a second outside connection to declare."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q6",
+   "page": "reading",
+   "question": "May I copy Builder's mobile kit?",
+   "context": "It adds a touch baseline, a home-screen manifest and a tablet pass to the browser check. It changes two of Builder's defaults (D4, D7), so it needs your word.",
+   "blocks": "nothing; the build goes on without it",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "No."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q7",
+   "page": "reading",
+   "question": "May the app keep an unsent session on the phone?",
+   "context": "Outdoors the signal drops. Builder's default is no browser storage (D17); its saves kit allows one store file with tests. Without it, a session finished with no signal is lost unless the participant downloads it.",
+   "blocks": "sending later when the signal returns",
+   "options": [
+    {
+     "key": "A",
+     "text": "Yes: copy the saves kit, keep only unsent sessions, delete each once it arrives.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "No storage: offer a file download instead."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q8",
+   "page": "reading",
+   "question": "Where will the app be hosted?",
+   "context": "The microphone and location need an https address. GitHub Pages is free for public repositories; from a private one it needs a paid GitHub plan.",
+   "blocks": "nothing until the first deploy",
+   "options": [
+    {
+     "key": "A",
+     "text": "Decide at the first deploy; build and test on this machine until then.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "GitHub Pages, making the repository public when it launches."
+    },
+    {
+     "key": "C",
+     "text": "A static host that works from a private repository (Cloudflare Pages or Netlify), on an account one of you creates."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q9",
+   "page": "reading",
+   "question": "Where do the sound list and the three rating scales come from?",
+   "context": "Your message said the categories would follow, and the site lists only examples. These become column names, so they should be settled before data is collected.",
+   "blocks": "the report screens and the record's columns",
+   "options": [
+    {
+     "key": "A",
+     "text": "I draft a list from the site's examples and 5-point scales for loudness, pleasantness and how often, in one file for the PI to edit.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "You send the list and the scales from the Qualtrics survey, and I copy them exactly."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q10",
+   "page": "reading",
+   "question": "What identifies a participant or an event?",
+   "context": "The record needs something to group an outreach event's sessions and to count a person's second session.",
+   "blocks": "the first screen and the record's columns",
+   "options": [
+    {
+     "key": "A",
+     "text": "No name. A random session ID, an optional event code the leader gives out, and an optional age band.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "Only a random session ID."
+    },
+    {
+     "key": "C",
+     "text": "The PI will say what IRB allows."
+    }
+   ]
+  },
+  {
+   "id": "ST-Q11",
+   "page": "reading",
+   "question": "How do we start on the look?",
+   "context": "You asked to iterate on the design and to find sites for inspiration.",
+   "blocks": "the page's styling; the rules and the record do not wait on it",
+   "options": [
+    {
+     "key": "A",
+     "text": "I draw three directions as phone-size mockups in this journal, each with the sites it draws on, and you pick and mix.",
+     "default": true
+    },
+    {
+     "key": "B",
+     "text": "You send sites you like first."
+    }
+   ]
+  }
+ ]
 }
