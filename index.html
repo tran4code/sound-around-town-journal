@@ -121,6 +121,7 @@ figcaption b { color: var(--fg); }
       <a href="#reading">How I read this</a>
       <a href="#now">Live now</a>
       <a href="#design">Design, round 1</a>
+      <a href="#build">The build</a>
       <!-- One link per page added later: one page per major update, level or feature. -->
     </nav>
   </header>
@@ -134,9 +135,11 @@ figcaption b { color: var(--fg); }
     <div class="cards">
       <a class="card" href="#reading"><strong>How I read this</strong><span>2 entries · answered</span></a>
       <a class="card" href="#design"><strong>Design, round 1</strong><span>2 entries · ST-Q12 waits for the PI</span></a>
+      <a class="card" href="#build"><strong>The build</strong><span>1 entry · screens you can tap through</span></a>
     </div>
     <ol class="timeline">
       <!-- One row per entry, newest first: <li><time>YYYY-MM-DD</time><span><a href="#page">Title</a> <em>· Page · kind</em></span></li> -->
+      <li><time>2026-12-22</time><span><a href="#build">The screens are wired: a whole session can be tapped through</a> <em>· The build · screenshots</em></span></li>
       <li><time>2026-12-22</time><span><a href="#design">The look waits for the PI; the map, the database and a collaborator are settled</a> <em>· Design, round 1 · agreed</em></span></li>
       <li><time>2026-12-22</time><span><a href="#design">Three design directions to pick from</a> <em>· Design, round 1 · mockups</em></span></li>
       <li><time>2026-12-22</time><span><a href="#reading">Your eleven answers, and what each changes</a> <em>· How I read this · agreed</em></span></li>
@@ -289,6 +292,29 @@ figcaption b { color: var(--fg); }
 <div class="decide" id="dec-ST-Q12"><p class="dq"><span class="qid">ST-Q12</span> Which direction do we take forward?</p><p class="dx">Pick one, or mix in the note: &quot;A&#x27;s cards with C&#x27;s listening screen&quot;. Screenshots or links to other designs are welcome. <span class="blocks">blocks: the app&#x27;s stylesheet and pictures; the rules and the record do not wait</span></p><button class="opt" type="button" data-q="ST-Q12" data-a="A" data-default aria-pressed="false"><b>A</b><span>A, Field notebook: it sits between a science tool and an explorer&#x27;s kit, which fits all ages with middle schoolers in mind. <em class="dflt">default</em></span></button><button class="opt" type="button" data-q="ST-Q12" data-a="B" aria-pressed="false"><b>B</b><span>B, Meadow: the most playful; may feel young to adults and older middle schoolers.</span></button><button class="opt" type="button" data-q="ST-Q12" data-a="C" aria-pressed="false"><b>C</b><span>C, Dusk: the calmest; dark screens are harder to read in sunlight.</span></button><button class="opt" type="button" data-q="ST-Q12" data-a="D" aria-pressed="false"><b>D</b><span>A mix or something else; see my note.</span></button><details class="note"><summary>Add a note</summary><textarea id="note-ST-Q12" data-note="ST-Q12" rows="2" placeholder="Anything else on this one"></textarea></details><p class="saved" data-saved="ST-Q12"></p></div>
 <div class="decide" id="dec-ST-Q13"><p class="dq"><span class="qid">ST-Q13</span> Which map shows when the phone&#x27;s fix is worse than 50 m?</p><p class="dx">You asked for a map to drop a pin (T3). Map pictures come from an outside service, so this is a second outside address beside the database. It would load only when a fix is poor. <span class="blocks">blocks: the pin screen; the fix, its accuracy and a typed place are built without it</span></p><button class="opt" type="button" data-q="ST-Q13" data-a="A" data-default aria-pressed="false"><b>A</b><span>OpenStreetMap&#x27;s own map tiles, with their credit line. Free, no account; their terms allow light use like this, not heavy traffic. <em class="dflt">default</em></span></button><button class="opt" type="button" data-q="ST-Q13" data-a="B" aria-pressed="false"><b>B</b><span>A map provider with a free tier and a key (MapTiler or Stadia). One of you creates the account.</span></button><button class="opt" type="button" data-q="ST-Q13" data-a="C" aria-pressed="false"><b>C</b><span>No map for now; a typed place only.</span></button><details class="note"><summary>Add a note</summary><textarea id="note-ST-Q13" data-note="ST-Q13" rows="2" placeholder="Anything else on this one"></textarea></details><p class="saved" data-saved="ST-Q13"></p></div>
 <!--/DECIDE--></div>
+      </div>
+    </article>
+  </section>
+  <section class="page" id="build" data-page hidden>
+    <div class="page-head">
+      <h2>The build</h2>
+      <p>Pictures of the running app, taken from the build itself, newest first.</p>
+    </div>
+    <article class="entry" id="2026-12-22-screens-wired" data-kind="screenshots">
+      <div class="stamp"><time datetime="2026-12-22">2026-12-22</time><span>screenshots</span></div>
+      <div class="entry-body">
+        <h3>The screens are wired: a whole session can be tapped through</h3>
+        <p>Welcome, location, listening, what you heard, ratings and the end screen now run from the core's rules, with plain styling until the PI picks a look (T5, ST-Q12). The browser check walks one whole session in Chromium, Firefox and WebKit and reads the downloaded record: 99 columns, Birds and Sirens as Yes with their ratings, the other 20 sounds as No.</p>
+        <div class="grid">
+          <figure><button aria-label="Open full-window"><img src="img/screens1/1-welcome.png" alt="Welcome"></button><figcaption><b>Welcome.</b> An optional event code and age.</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/screens1/2-location-poor.png" alt="A poor fix"></button><figcaption><b>A poor fix.</b> 300 m: the app asks to try again or describe the place. The map pin is not here yet.</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/screens1/3-location-good.png" alt="A good fix"></button><figcaption><b>A good fix.</b> 12 m: Next opens.</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/screens1/4-listen.png" alt="Listening"></button><figcaption><b>Listening.</b> The countdown; no way to skip it.</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/screens1/5-heard.png" alt="What you heard"></button><figcaption><b>What you heard.</b> One tab per category; a tick and a thick border mark a heard sound.</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/screens1/6-rate.png" alt="Ratings"></button><figcaption><b>Ratings.</b> Three questions a sound; Next waits for all of them.</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/screens1/7-done.png" alt="The end"></button><figcaption><b>The end.</b> What was heard, and the record as a CSV file.</figcaption></figure>
+        </div>
+        <p>What is weak or missing: the sound check screen is a placeholder sentence, with no microphone yet (T1); there is no map to drop a pin, only the typed place (T3); nothing is sent to the database and nothing is kept if the page is reloaded (R1.9, T4); the tab names and sounds are still my draft (R1.5), and so are the four age choices on the welcome screen (R1.17); the glossary is empty, so no word shows a definition. No real phone has run this: the pictures are a desktop browser at phone size, and the location and the five minutes were supplied by the test (R1.13).</p>
       </div>
     </article>
   </section>
