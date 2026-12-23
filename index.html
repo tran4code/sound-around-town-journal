@@ -134,11 +134,12 @@ figcaption b { color: var(--fg); }
     </div>
     <div class="cards">
       <a class="card" href="#reading"><strong>How I read this</strong><span>2 entries · answered</span></a>
-      <a class="card" href="#design"><strong>Design, round 1</strong><span>2 entries · ST-Q12 waits for the PI</span></a>
+      <a class="card" href="#design"><strong>Design, round 1</strong><span>3 entries · ST-Q12 waits for the PI</span></a>
       <a class="card" href="#build"><strong>The build</strong><span>1 entry · screens you can tap through</span></a>
     </div>
     <ol class="timeline">
       <!-- One row per entry, newest first: <li><time>YYYY-MM-DD</time><span><a href="#page">Title</a> <em>· Page · kind</em></span></li> -->
+      <li><time>2026-12-23</time><span><a href="#design">A fourth design direction: E, Floating island</a> <em>· Design, round 1 · mockups</em></span></li>
       <li><time>2026-12-22</time><span><a href="#build">The screens are wired: a whole session can be tapped through</a> <em>· The build · screenshots</em></span></li>
       <li><time>2026-12-22</time><span><a href="#design">The look waits for the PI; the map, the database and a collaborator are settled</a> <em>· Design, round 1 · agreed</em></span></li>
       <li><time>2026-12-22</time><span><a href="#design">Three design directions to pick from</a> <em>· Design, round 1 · mockups</em></span></li>
@@ -260,6 +261,50 @@ figcaption b { color: var(--fg); }
       <h2>Design, round 1</h2>
       <p>The look, drawn before it is built. Each round gets its own page.</p>
     </div>
+    <article class="entry" id="2026-12-23-mockups-island" data-kind="mockups">
+      <div class="stamp"><time datetime="2026-12-23">2026-12-23</time><span class="you">for you</span></div>
+      <div class="entry-body">
+        <h3>A fourth design direction: E, Floating island</h3>
+        <p>These 12 screens come from a mockup PDF and join A, B and C as a choice in ST-Q12. It is lettered E because D already means "a mix or something else". The PI still picks (T5), and the app's styling has not changed.</p>
+        <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr))">
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-01-start.png" alt="Start: a character in a yellow raincoat on a floating island under a storm cloud"></button><figcaption><b>1.</b> Start</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-02-place.png" alt="Where are you listening?: picture cards for park, street, school and home"></button><figcaption><b>2.</b> Where are you listening?</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-03-listen.png" alt="Listen: a one-minute timer ring around an island"></button><figcaption><b>3.</b> Listen</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-04-sounds.png" alt="What did you hear?: nine picture cards of sounds, with four chosen"></button><figcaption><b>4.</b> What did you hear?</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-05-most.png" alt="Which did you hear the most?: the chosen sounds as a list, with rain picked"></button><figcaption><b>5.</b> Which did you hear the most?</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-06-loud.png" alt="How loud was it?: a slider under a storm scene"></button><figcaption><b>6.</b> How loud was it?</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-07-feel.png" alt="How did it make you feel?: eight feelings as buttons, with two chosen"></button><figcaption><b>7.</b> How did it make you feel?</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-08-describe.png" alt="Describe one sound: sentence starters above a text box"></button><figcaption><b>8.</b> Describe one sound</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-09-result-rainstorm.png" alt="Result: Rainstorm: mostly geophonic sounds"></button><figcaption><b>9.</b> Result: Rainstorm</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-10-result-park.png" alt="Result: Leafy Park: mostly biophonic sounds"></button><figcaption><b>10.</b> Result: Leafy Park</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-11-result-street.png" alt="Result: City Street: mostly anthrophonic sounds"></button><figcaption><b>11.</b> Result: City Street</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/e-12-result-mystery.png" alt="Result: Mystery Island: sounds that are hard to name"></button><figcaption><b>12.</b> Result: Mystery Island</figcaption></figure>
+        </div>
+        <h4>The design framework</h4>
+        <div class="tbl"><table>
+          <tr><th>Part</th><th>What the mockups use</th></tr>
+          <tr><td>Pictures</td><td>Low-poly 3D islands. The island starts bare and fills with plants, a tree and a character as the questions go.</td></tr>
+          <tr><td>Colours</td><td>Teal <code>#1F7F86</code> for progress and chosen cards, amber <code>#F4B62C</code> for the main button, slate <code>#4C5E6C</code> behind scenes, pale sage <code>#DDE8E4</code>, and ink <code>#22283A</code> for text</td></tr>
+          <tr><td>Type</td><td>Zilla Slab for headings, Nunito for everything else</td></tr>
+          <tr><td>Controls</td><td>Picture cards with a written name, a progress bar with a back arrow, and one large button at the bottom of each screen</td></tr>
+        </table></div>
+        <h4>Where the mockups differ from the plan</h4>
+        <p>E is offered as a look only. Choosing it does not change the steps, the questions or the record.</p>
+        <div class="tbl"><table>
+          <tr><th>In the mockups</th><th>In the plan</th></tr>
+          <tr><td>Listen for 1 minute, with an "I'm done listening" button</td><td>Listen for 5 minutes; the session cannot end early</td></tr>
+          <tr><td>Pick a kind of place</td><td>The phone's location, with a map pin when the fix is worse than 50 m (T3)</td></tr>
+          <tr><td>9 sounds on one screen, with "Something else" and "I'm not sure"</td><td>22 draft sounds under three tabs</td></tr>
+          <tr><td>One loudness slider for the whole session</td><td>Loudness, pleasantness and how often, for each sound heard</td></tr>
+          <tr><td>A question about feelings</td><td>Not in the first version</td></tr>
+          <tr><td>A text box to describe one sound</td><td>Not in the plan; free text from minors may need IRB review</td></tr>
+          <tr><td>One of four result cards</td><td>A picture drawn from the participant's own session</td></tr>
+          <tr><td>No sound check and no send screen</td><td>Both are in the plan (T1)</td></tr>
+        </table></div>
+        <p>What looks weak: the sound check, location, ratings and send screens are not drawn in this style. Only 9 of the 22 draft sounds have a picture. Where the 3D pictures came from, and whether they may be used in a public repository, is not recorded yet. The answer card for ST-Q12 is in the entry below, "Three design directions to pick from"; it still marks A as the default, though the later entry says no direction is the default until the PI picks.</p>
+      </div>
+    </article>
+
     <article class="entry" id="2026-12-22-agreed-map" data-kind="agreed">
       <div class="stamp"><time datetime="2026-12-22">2026-12-22</time><span>agreed</span></div>
       <div class="entry-body">
@@ -284,12 +329,13 @@ figcaption b { color: var(--fg); }
           <figure><button aria-label="Open full-window"><img src="img/design1/dir-a.png" alt="Direction A, Field notebook: cream paper, ink drawings, taped cards"></button><figcaption><b>A, Field notebook.</b> Draws on <a href="https://merlin.allaboutbirds.org/">Merlin Bird ID</a>, <a href="https://www.nps.gov/kids/become-a-junior-ranger.htm">NPS Junior Ranger</a> and <a href="https://www.inaturalist.org/pages/seek_app">Seek</a>.</figcaption></figure>
           <figure><button aria-label="Open full-window"><img src="img/design1/dir-b.png" alt="Direction B, Meadow: bright sky, green hills, an owl, chunky buttons"></button><figcaption><b>B, Meadow.</b> Draws on <a href="https://learn.khanacademy.org/khan-academy-kids/">Khan Academy Kids</a>, <a href="https://pbskids.org/">PBS Kids</a> and <a href="https://www.duolingo.com/">Duolingo</a>.</figcaption></figure>
           <figure><button aria-label="Open full-window"><img src="img/design1/dir-c.png" alt="Direction C, Dusk: dark teal evening, moon, rings of sound"></button><figcaption><b>C, Dusk.</b> Draws on <a href="https://earth.fm/">earth.fm</a>, <a href="https://radio.garden/">Radio Garden</a> and <a href="https://www.calm.com/">Calm</a>.</figcaption></figure>
+          <figure><button aria-label="Open full-window"><img src="img/design1/dir-e.png" alt="Direction E, Floating island: low-poly 3D islands, white picture cards, amber buttons"></button><figcaption><b>E, Floating island.</b> Added 2026-12-23 from a mockup PDF. All 12 screens are in the entry at the top of this page.</figcaption></figure>
         </div>
         <p>What looks weak: every screen has empty space above the button that real content will fill; the pictures of sounds are simple line marks, not finished illustrations; the tab names ("Living things", "Wind and water", "People") are mine, with the science words beneath, and are the PI's to approve; C's dark screens will be hard to read in sunlight. The typefaces are ones already on a Mac; the app will ship its own.</p>
         <div class="decide-bar"><button type="button" class="act" data-defaults>Go with the defaults for the rest</button><button type="button" class="act" data-copy>Copy answers</button><span class="where" data-where></span></div>
         <textarea class="copyout" data-copyout rows="2" readonly hidden aria-label="Your answers as text"></textarea>
         <div class="decisions"><!--DECIDE page=design-->
-<div class="decide" id="dec-ST-Q12"><p class="dq"><span class="qid">ST-Q12</span> Which direction do we take forward?</p><p class="dx">Pick one, or mix in the note: &quot;A&#x27;s cards with C&#x27;s listening screen&quot;. Screenshots or links to other designs are welcome. <span class="blocks">blocks: the app&#x27;s stylesheet and pictures; the rules and the record do not wait</span></p><button class="opt" type="button" data-q="ST-Q12" data-a="A" data-default aria-pressed="false"><b>A</b><span>A, Field notebook: it sits between a science tool and an explorer&#x27;s kit, which fits all ages with middle schoolers in mind. <em class="dflt">default</em></span></button><button class="opt" type="button" data-q="ST-Q12" data-a="B" aria-pressed="false"><b>B</b><span>B, Meadow: the most playful; may feel young to adults and older middle schoolers.</span></button><button class="opt" type="button" data-q="ST-Q12" data-a="C" aria-pressed="false"><b>C</b><span>C, Dusk: the calmest; dark screens are harder to read in sunlight.</span></button><button class="opt" type="button" data-q="ST-Q12" data-a="D" aria-pressed="false"><b>D</b><span>A mix or something else; see my note.</span></button><details class="note"><summary>Add a note</summary><textarea id="note-ST-Q12" data-note="ST-Q12" rows="2" placeholder="Anything else on this one"></textarea></details><p class="saved" data-saved="ST-Q12"></p></div>
+<div class="decide" id="dec-ST-Q12"><p class="dq"><span class="qid">ST-Q12</span> Which direction do we take forward?</p><p class="dx">Pick one, or mix in the note: &quot;A&#x27;s cards with C&#x27;s listening screen&quot;. Screenshots or links to other designs are welcome. <span class="blocks">blocks: the app&#x27;s stylesheet and pictures; the rules and the record do not wait</span></p><button class="opt" type="button" data-q="ST-Q12" data-a="A" data-default aria-pressed="false"><b>A</b><span>A, Field notebook: it sits between a science tool and an explorer&#x27;s kit, which fits all ages with middle schoolers in mind. <em class="dflt">default</em></span></button><button class="opt" type="button" data-q="ST-Q12" data-a="B" aria-pressed="false"><b>B</b><span>B, Meadow: the most playful; may feel young to adults and older middle schoolers.</span></button><button class="opt" type="button" data-q="ST-Q12" data-a="C" aria-pressed="false"><b>C</b><span>C, Dusk: the calmest; dark screens are harder to read in sunlight.</span></button><button class="opt" type="button" data-q="ST-Q12" data-a="D" aria-pressed="false"><b>D</b><span>A mix or something else; see my note.</span></button><button class="opt" type="button" data-q="ST-Q12" data-a="E" aria-pressed="false"><b>E</b><span>E, Floating island: 3D islands that fill in as you go; bright and playful, with the most artwork still to make.</span></button><details class="note"><summary>Add a note</summary><textarea id="note-ST-Q12" data-note="ST-Q12" rows="2" placeholder="Anything else on this one"></textarea></details><p class="saved" data-saved="ST-Q12"></p></div>
 <div class="decide" id="dec-ST-Q13"><p class="dq"><span class="qid">ST-Q13</span> Which map shows when the phone&#x27;s fix is worse than 50 m?</p><p class="dx">You asked for a map to drop a pin (T3). Map pictures come from an outside service, so this is a second outside address beside the database. It would load only when a fix is poor. <span class="blocks">blocks: the pin screen; the fix, its accuracy and a typed place are built without it</span></p><button class="opt" type="button" data-q="ST-Q13" data-a="A" data-default aria-pressed="false"><b>A</b><span>OpenStreetMap&#x27;s own map tiles, with their credit line. Free, no account; their terms allow light use like this, not heavy traffic. <em class="dflt">default</em></span></button><button class="opt" type="button" data-q="ST-Q13" data-a="B" aria-pressed="false"><b>B</b><span>A map provider with a free tier and a key (MapTiler or Stadia). One of you creates the account.</span></button><button class="opt" type="button" data-q="ST-Q13" data-a="C" aria-pressed="false"><b>C</b><span>No map for now; a typed place only.</span></button><details class="note"><summary>Add a note</summary><textarea id="note-ST-Q13" data-note="ST-Q13" rows="2" placeholder="Anything else on this one"></textarea></details><p class="saved" data-saved="ST-Q13"></p></div>
 <!--/DECIDE--></div>
       </div>
