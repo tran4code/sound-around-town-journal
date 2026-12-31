@@ -99,8 +99,8 @@
     </fieldset>
 
     <fieldset>
-      <legend>5. Is there a website or app whose look you would like us to borrow from?</legend>
-      <label for="links" class="soft">Paste a link or name it. Optional.</label>
+      <legend>5. Any inspiration to share?</legend>
+      <label for="links" class="soft">A website, app, book or anything else whose look or feel inspires you for this project. Paste a link or name it. Optional.</label>
       <textarea id="links" name="links"></textarea>
     </fieldset>
 
@@ -127,7 +127,7 @@
       '2. Likes: ' + text('like'),
       '3. Change or drop: ' + text('change'),
       '4. Fit best: ' + pick('fit'),
-      '5. Borrow from: ' + text('links'),
+      '5. Inspiration: ' + text('links'),
       '6. Anything else: ' + text('other')
     ].join('\n');
     out.textContent = t; out.hidden = false;
