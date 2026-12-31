@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Around Town: pick a look</title>
+<style>
+  :root { --ink:#1f2a24; --soft:#5b6a62; --line:#d5ddd6; --bg:#f6f8f4; --card:#fff; --go:#1f6b4a; --pick:#e6f3ea; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:60rem; margin:0 auto; padding:1.5rem 1rem 4rem; }
+  h1 { font-size:1.9rem; line-height:1.2; margin:.5rem 0; }
+  h2 { font-size:1.35rem; margin:2.5rem 0 .5rem; }
+  h3 { font-size:1.1rem; margin:0 0 .25rem; }
+  p { margin:.5rem 0; max-width:42rem; }
+  .soft { color:var(--soft); }
+  .dir { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem; margin:1rem 0; }
+  .dir img { width:100%; height:auto; display:block; border-radius:8px; border:1px solid var(--line); margin-top:.75rem; }
+  .dir a.big { display:inline-block; margin-top:.5rem; font-size:.95rem; }
+  fieldset { border:1px solid var(--line); border-radius:12px; background:var(--card); padding:1rem; margin:1rem 0; }
+  legend { font-weight:600; padding:0 .4rem; }
+  label.opt { display:flex; gap:.6rem; align-items:flex-start; padding:.6rem .7rem; border:1px solid var(--line); border-radius:8px; margin:.4rem 0; cursor:pointer; }
+  label.opt:has(input:checked) { background:var(--pick); border-color:var(--go); }
+  label.opt input { margin-top:.35rem; width:1.1rem; height:1.1rem; accent-color:var(--go); }
+  textarea { width:100%; min-height:5rem; font:inherit; padding:.6rem; border:1px solid var(--line); border-radius:8px; margin-top:.4rem; }
+  button { font:inherit; font-weight:600; color:#fff; background:var(--go); border:0; border-radius:8px; padding:.8rem 1.2rem; cursor:pointer; }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid #f0a500; outline-offset:2px; }
+  #out { white-space:pre-wrap; background:var(--card); border:1px dashed var(--soft); border-radius:8px; padding:.8rem; margin-top:1rem; font-family:ui-monospace,Menlo,monospace; font-size:.9rem; }
+  #said { font-weight:600; color:var(--go); margin-left:.75rem; }
+  a { color:var(--go); }
+</style>
+</head>
+<body>
+<main>
+  <p class="soft">Sound Around Town · web app</p>
+  <h1>Which look should the app have?</h1>
+  <p>We are rebuilding the Sound Around Town survey as a web app. Below are four early looks for the same screens. They are sketches, not finished art: the steps and the data collected are the same in each.</p>
+  <p>Look through them, answer the questions at the bottom, then press <b>Copy my answers</b> and paste them into an email or message back to us. It takes about five minutes.</p>
+
+  <h2>The four looks</h2>
+
+  <section class="dir">
+    <h3>A · Field notebook</h3>
+    <p>Cream paper, ink drawings and taped cards. Sits between a science tool and an explorer's kit.</p>
+    <a href="img/design1/dir-a.png" target="_blank" rel="noopener"><img src="img/design1/dir-a.png" alt="Look A, Field notebook: cream paper, ink drawings, taped cards" loading="lazy"></a>
+    <a class="big" href="img/design1/dir-a.png" target="_blank" rel="noopener">Open A full size</a>
+  </section>
+
+  <section class="dir">
+    <h3>B · Meadow</h3>
+    <p>Bright sky, green hills, an owl guide and chunky buttons. The most playful of the flat designs.</p>
+    <a href="img/design1/dir-b.png" target="_blank" rel="noopener"><img src="img/design1/dir-b.png" alt="Look B, Meadow: bright sky, green hills, an owl, chunky buttons" loading="lazy"></a>
+    <a class="big" href="img/design1/dir-b.png" target="_blank" rel="noopener">Open B full size</a>
+  </section>
+
+  <section class="dir">
+    <h3>C · Dusk</h3>
+    <p>A dark teal evening with a moon and rings of sound. The calmest; dark screens are harder to read in sunlight.</p>
+    <a href="img/design1/dir-c.png" target="_blank" rel="noopener"><img src="img/design1/dir-c.png" alt="Look C, Dusk: dark teal evening, moon, rings of sound" loading="lazy"></a>
+    <a class="big" href="img/design1/dir-c.png" target="_blank" rel="noopener">Open C full size</a>
+  </section>
+
+  <section class="dir">
+    <h3>E · Floating island</h3>
+    <p>3D islands that fill in as you go, with white picture cards and amber buttons. Bright and playful, with the most artwork still to make.</p>
+    <a href="img/design1/dir-e.png" target="_blank" rel="noopener"><img src="img/design1/dir-e.png" alt="Look E, Floating island: low-poly 3D islands, white picture cards, amber buttons" loading="lazy"></a>
+    <a class="big" href="img/design1/dir-e.png" target="_blank" rel="noopener">Open E full size</a>
+  </section>
+
+  <h2>Your answers</h2>
+  <form id="f">
+    <fieldset>
+      <legend>1. Which look should we take forward?</legend>
+      <label class="opt"><input type="radio" name="look" value="A, Field notebook"> A · Field notebook</label>
+      <label class="opt"><input type="radio" name="look" value="B, Meadow"> B · Meadow</label>
+      <label class="opt"><input type="radio" name="look" value="C, Dusk"> C · Dusk</label>
+      <label class="opt"><input type="radio" name="look" value="E, Floating island"> E · Floating island</label>
+      <label class="opt"><input type="radio" name="look" value="A mix (see notes)"> A mix of these; I'll say which parts below</label>
+      <label class="opt"><input type="radio" name="look" value="None of these (see notes)"> None of these</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. What do you like, and from which look?</legend>
+      <label for="like" class="soft">For example: "A's cards with C's listening screen".</label>
+      <textarea id="like" name="like"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. What should change or go?</legend>
+      <label for="change" class="soft">Anything that feels too young, too serious, hard to read, or off for the project.</label>
+      <textarea id="change" name="change"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Who should the look fit best?</legend>
+      <label class="opt"><input type="radio" name="fit" value="Middle schoolers first"> Middle schoolers first, since outreach events are for them</label>
+      <label class="opt"><input type="radio" name="fit" value="All ages equally"> All ages equally</label>
+      <label class="opt"><input type="radio" name="fit" value="Adults first"> Adults first; children will manage</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Is there a website or app whose look you would like us to borrow from?</legend>
+      <label for="links" class="soft">Paste a link or name it. Optional.</label>
+      <textarea id="links" name="links"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>6. Anything else?</legend>
+      <label for="other" class="soft">Optional.</label>
+      <textarea id="other" name="other"></textarea>
+    </fieldset>
+
+    <button type="submit">Copy my answers</button><span id="said" role="status"></span>
+    <p class="soft">Nothing on this page is sent anywhere. The button copies your answers as text so you can paste them into an email or message.</p>
+    <div id="out" hidden></div>
+  </form>
+</main>
+<script>
+  const f = document.getElementById('f'), out = document.getElementById('out'), said = document.getElementById('said');
+  const pick = n => (f.querySelector('input[name="' + n + '"]:checked') || {}).value || '(no answer)';
+  const text = n => f.elements[n].value.trim() || '(no answer)';
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const t = [
+      'Sound Around Town: look feedback',
+      '1. Look to take forward: ' + pick('look'),
+      '2. Likes: ' + text('like'),
+      '3. Change or drop: ' + text('change'),
+      '4. Fit best: ' + pick('fit'),
+      '5. Borrow from: ' + text('links'),
+      '6. Anything else: ' + text('other')
+    ].join('\n');
+    out.textContent = t; out.hidden = false;
+    try { await navigator.clipboard.writeText(t); said.textContent = 'Copied. Paste it into your reply.'; }
+    catch (err) { said.textContent = 'Select the text below and copy it.'; }
+  });
+</script>
+</body>
+</html>
